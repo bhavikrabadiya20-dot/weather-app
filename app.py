@@ -6,6 +6,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 API_KEY = os.getenv("WEATHER_API_KEY")
+if not API_KEY:
+    try:
+        API_KEY = st.secrets["WEATHER_API_KEY"]
+    except Exception:
+        API_KEY = None
 
 st.set_page_config(page_title="Weather App", page_icon="❤️")
 
